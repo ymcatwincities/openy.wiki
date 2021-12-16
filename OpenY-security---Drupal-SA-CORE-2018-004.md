@@ -1,3 +1,7 @@
+This document is archived but may contain useful information for troubleshooting future updates. For updated update steps, visit [[OpenY-upgrade-how-to-for-Developers]].
+
+----
+
 To update your OpenY site with security fix from Drupal core https://www.drupal.org/SA-CORE-2018-004
 OpenY team is suggesting 2 options- via patch and via Drupal core upgrade(or OpenY upgrade).
 Drupal core upgrade or OpenY upgrade is not always possible, but security issue should be fixed asap.
@@ -36,7 +40,7 @@ patch -p1 --dry-run < SA-CORE-2018-004.patch
 ```
 You should see a result
 ```sh
-# patch -p1 --dry-run < SA-CORE-2018-004.patch 
+# patch -p1 --dry-run < SA-CORE-2018-004.patch
 checking file core/lib/Drupal/Core/Security/RequestSanitizer.php
 checking file core/modules/file/src/Element/ManagedFile.php
 ```
@@ -51,7 +55,7 @@ TIP: In case if you are using git repository for your site run
 ```sh
 git add docroot/core/modules/file/src/Element/ManagedFile.php docroot/core/lib/Drupal/Core/Security && git commit -m "Patching OpenY core" && git push
 ```
-to store your patched core into your own repository. 
+to store your patched core into your own repository.
 
 
 ==========================
@@ -72,4 +76,4 @@ Type manually exact line
 bash < <(curl -s https://raw.githubusercontent.com/ymcatwincities/openy-project/8.1.x/scripts/patches/runSA-CORE-2018-004.sh)
 ```
 and hit Enter.
-You should see ```OpenY was patched``` message. 
+You should see ```OpenY was patched``` message.
